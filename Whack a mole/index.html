@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whack a Mole</title>
+    <link rel="stylesheet" href="mole.css">
+</head>
+<body>
+
+    <div id="login-page">
+        <div id="login-card">
+            <img src="./images/monty-mole.png" alt="Logo" class="login-logo">
+            <h2>Mole Mashers</h2>
+            <p>Enter your name to start whacking!</p>
+            
+            <input type="text" id="username" placeholder="Username" autocomplete="off">
+            <input type="password" id="password" placeholder="Password (Optional)">
+            
+            <button id="login-btn" onclick="handleLogin()">Enter Game</button>
+            <div id="login-error"></div>
+        </div>
+    </div>
+
+    <button id="mute-btn" onclick="toggleMute()">🔊</button>
+
+    <div id="overlay">
+        <div id="overlay-box">
+            <h2 id="overlay-title">Whack-a-Mole</h2>
+            <p id="overlay-msg">Whack the moles, avoid the plants!</p>
+            <div id="high-score-display">🏆 Best: <span id="overlay-highscore">0</span></div>
+
+            <div id="difficulty-selector">
+                <p>Select Difficulty</p>
+                <div id="diff-buttons">
+                    <button class="diff-btn" id="btn-easy" onclick="selectDiff('easy')">Easy</button>
+                    <button class="diff-btn active" id="btn-medium" onclick="selectDiff('medium')">Medium</button>
+                    <button class="diff-btn" id="btn-hard" onclick="selectDiff('hard')">Hard</button>
+                </div>
+            </div>
+
+            <button id="overlay-btn" onclick="startGame()">▶ Start Game</button>
+        </div>
+    </div>
+
+    <div id="game-container">
+        <h1>Whack-a-Mole</h1>
+
+        <div id="stats-bar">
+            <div class="stat-box">
+                <span class="stat-label">Score</span>
+                <span class="stat-value" id="score">0</span>
+            </div>
+            <div class="stat-box" id="timer-box">
+                <span class="stat-label">Time</span>
+                <span class="stat-value" id="timer">60</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">Best</span>
+                <span class="stat-value" id="highscore">0</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">Lives</span>
+                <span class="stat-value" id="lives">❤️❤️❤️</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">Combo</span>
+                <span class="stat-value" id="combo-display">x1</span>
+            </div>
+        </div>
+
+        <div id="board"></div>
+    </div>
+
+    <script src="mole.js"></script>
+</body>
+</html>
